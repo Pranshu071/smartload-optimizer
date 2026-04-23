@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  smartload:
+    build: .
+    container_name: smartload-optimizer
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_OPTS=-XX:+UseContainerSupport
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: on-failure

@@ -1,0 +1,9 @@
+.gradle/
+build/
+!gradle-wrapper.jar
+!gradle-wrapper.properties
+gradle
+
+.idea/
+
+sample-request.json
